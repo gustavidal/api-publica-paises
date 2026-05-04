@@ -1,0 +1,200 @@
+body {
+    min-height: 100vh;
+    background-color: #e8e8e8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    width: 100%;
+    background-color: #1a1a2e;
+    color: #fff;
+    padding: 24px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+#search-box {
+    display: flex;
+    gap: 10px;
+}
+
+#search-input {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    width: 320px;
+    outline: none;
+}
+
+#search-btn {
+    padding: 10px 20px;
+    background-color: #e2b04a;
+    color: #1a1a2e;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#search-btn:hover {
+    background-color: #cfa038;
+}
+
+#error-msg {
+    color: #ff7070;
+    font-size: 0.9rem;
+    min-height: 1.2rem;
+}
+
+main {
+    padding: 40px 24px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+#container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 780px;
+}
+
+.card {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+}
+
+.card img {
+    width: 160px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+}
+
+.card h3 {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #111;
+}
+
+.card .oficial {
+    font-size: 0.85rem;
+    color: #666;
+    font-style: italic;
+}
+
+.card .populacao {
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.card .capital {
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.card .regiao {
+    font-size: 0.78rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+}
+
+/* Cores por continente */
+.card.americas  { border: 2px solid #00aeef; }
+.card.europa    { border: 2px solid #4caf50; }
+.card.asia      { border: 2px solid #ff9800; }
+.card.africa    { border: 2px solid #e91e63; }
+.card.oceania   { border: 2px solid #9c27b0; }
+.card.antartica { border: 2px solid #90caf9; }
+
+.regiao.americas  { color: #00aeef; }
+.regiao.europa    { color: #4caf50; }
+.regiao.asia      { color: #ff9800; }
+.regiao.africa    { color: #e91e63; }
+.regiao.oceania   { color: #9c27b0; }
+.regiao.antartica { color: #90caf9; }
+
+/* Autocomplete */
+#input-wrapper {
+    position: relative;
+}
+
+#autocomplete {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 100%;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    list-style: none;
+    max-height: 260px;
+    overflow-y: auto;
+    z-index: 100;
+    display: none;
+}
+
+#autocomplete.visivel {
+    display: block;
+}
+
+#autocomplete li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    color: #111;
+    font-size: 0.95rem;
+    transition: background-color 0.15s ease;
+}
+
+#autocomplete li:hover {
+    background-color: #f0f0f0;
+}
+
+#autocomplete li img {
+    width: 28px;
+    height: 18px;
+    object-fit: cover;
+    border-radius: 2px;
+    border: 1px solid #ddd;
+}
