@@ -15,6 +15,16 @@
 <body>
     <header>
         <h1>🌍 Explorador de Países</h1>
+        <div class="button-container">
+            <button id="africa">África</button>
+            <button id="americas">Américas</button>
+            <button id="antartida">Antártida</button>
+            <button id="asia">Ásia</button>
+            <button id="europa">Europa</button>
+            <button id="oceania">Oceania</button>
+        </div>
+    </header>
+    <main>
         <div id="search-box">
             <div id="input-wrapper">
                 <input type="text" id="search-input" placeholder="Digite o nome do país..." autocomplete="on">
@@ -22,11 +32,29 @@
             </div>
             <button id="search-btn">Buscar</button>
         </div>
-        <p id="error-msg"></p>
-    </header>
-
-    <main>
-        <div id="container"></div>
+        <div id="container">
+            <div class="card">
+                <h1>Brasil</h1>
+                <img src="./img/brasil.png" alt="Bandeira Nacional Brasileira">
+                <h3>República Federativa do Brasil</h3>
+                <div class="card-info">
+                    <span>Capital:</span><span>Brasília</span>
+                </div>
+                <div class="card-info">
+                    <span>População:</span><span>213.421.037 habit.</span>
+                </div>
+                <div class="card-info">
+                    <span>Área:</span><span>8.515.767 km<sup>2</sup></span>
+                </div>
+                <div class="card-info">
+                    <span>Moeda:</span><span>Real Brasileiro (R$)</span>
+                </div>
+                <div class="card-info">
+                    <span>Idiomas:</span><span>Português</span>
+                </div>
+            </div>
+        </div>
     </main>
+    <footer>© Gustavo Vidal — Todos os direitos reservados.</footer>
 </body>
 </html>
