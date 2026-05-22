@@ -27,6 +27,8 @@ header h1 {
 .button-container {
     display: flex;
     gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
 .button-container button {
@@ -38,81 +40,47 @@ header h1 {
     font-size: 20px;
     cursor: pointer;
     color: #000;
-
     transition:
         transform 0.15s ease,
         background-color 0.2s ease,
         color 0.2s ease;
 }
 
-/* Hover */
 .button-container button:hover {
     transform: translateY(-2px);
 }
 
-/* Clique */
 .button-container button:active {
     transform: scale(0.96);
 }
 
-/* Estado ativo/fixo */
 .button-container button.active {
     color: white;
 }
 
 /* África */
-#africa {
-    border-color: #000;
-}
-
-#africa.active {
-    background-color: #000;
-}
+#africa       { border-color: #000; }
+#africa.active { background-color: #000; }
 
 /* Américas */
-#americas {
-    border-color: #F0242B;
-}
-
-#americas.active {
-    background-color: #F0242B;
-}
+#americas       { border-color: #F0242B; }
+#americas.active { background-color: #F0242B; }
 
 /* Antártida */
-#antartida {
-    border-color: #FF8F20;
-}
-
-#antartida.active {
-    background-color: #FF8F20;
-}
+#antartida       { border-color: #FF8F20; }
+#antartida.active { background-color: #FF8F20; }
 
 /* Ásia */
-#asia {
-    border-color: #FFB20D;
-}
-
-#asia.active {
-    background-color: #FFB20D;
-}
+#asia       { border-color: #FFB20D; }
+#asia.active { background-color: #FFB20D; }
 
 /* Europa */
-#europa {
-    border-color: #007AD1;
-}
-
-#europa.active {
-    background-color: #007AD1;
-}
+#europa       { border-color: #007AD1; }
+#europa.active { background-color: #007AD1; }
 
 /* Oceania */
-#oceania {
-    border-color: #00A851;
-}
-
-#oceania.active {
-    background-color: #00A851;
-}
+#oceania       { border-color: #00A851; }
+#oceania.active { background-color: #00A851; }
 
 /*****MAIN*****/
 main {
@@ -127,15 +95,21 @@ main {
 #search-box {
     display: flex;
     gap: 10px;
-    height: min-content;
+    align-items: flex-start;
+}
+
+/* input-wrapper precisa de largura explícita para o autocomplete se expandir */
+#input-wrapper {
+    position: relative;
+    width: 320px;
 }
 
 #search-input {
+    width: 100%;
     padding: 10px 16px;
     border: none;
     border-radius: 8px;
     font-size: 1rem;
-    width: 320px;
     outline: none;
 }
 
@@ -148,6 +122,7 @@ main {
     font-size: 1rem;
     font-weight: bold;
     cursor: pointer;
+    white-space: nowrap;
     transition: background-color 0.2s ease;
 }
 
@@ -155,136 +130,7 @@ main {
     background-color: #cfa038;
 }
 
-/*CARD*/
-#container {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 25px;
-    width: 100%;
-    max-width: 780px;
-    margin: 15px;
-    justify-content: center;
-    align-items: center;
-}
-
-.card {
-    background-color: #D9D9D9;
-    border-radius: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    align-items: center;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-    width: 250px;
-    height: 400px;
-}
-
-.card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
-    cursor: pointer;
-}
-
-.card img {
-    width: 220px;
-    height: 130px;
-    object-fit: cover;
-    border-radius: 8px;
-    flex-shrink: 0;
-}
-
-.card h3 {
-    font-size: 20px;
-    font-weight: bold;
-    color: #111;
-}
-
-.card-info {
-    display: flex;
-    padding: 4.4px;
-    justify-content: space-between;
-    width: 90%;
-}
-
-.card .oficial {
-    font-size: 0.85rem;
-    color: #666;
-    font-style: italic;
-}
-
-.card .populacao {
-    font-size: 0.95rem;
-    color: #333;
-}
-
-.card .capital {
-    font-size: 0.95rem;
-    color: #555;
-}
-
-.card .regiao {
-    font-size: 0.78rem;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-top: 4px;
-}
-
-/* Cores por continente */
-.card.americas {
-    border: 2px solid #00aeef;
-}
-
-.card.europa {
-    border: 2px solid #4caf50;
-}
-
-.card.asia {
-    border: 2px solid #ff9800;
-}
-
-.card.africa {
-    border: 2px solid #e91e63;
-}
-
-.card.oceania {
-    border: 2px solid #9c27b0;
-}
-
-.card.antartica {
-    border: 2px solid #90caf9;
-}
-
-.regiao.americas {
-    color: #00aeef;
-}
-
-.regiao.europa {
-    color: #4caf50;
-}
-
-.regiao.asia {
-    color: #ff9800;
-}
-
-.regiao.africa {
-    color: #e91e63;
-}
-
-.regiao.oceania {
-    color: #9c27b0;
-}
-
-.regiao.antartica {
-    color: #90caf9;
-}
-
 /* Autocomplete */
-#input-wrapper {
-    position: relative;
-}
-
 #autocomplete {
     position: absolute;
     top: calc(100% + 6px);
@@ -325,8 +171,189 @@ main {
     object-fit: cover;
     border-radius: 2px;
     border: 1px solid #ddd;
+    flex-shrink: 0;
+}
+
+/*CARDS*/
+#container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    width: 100%;
+    max-width: 1600px;
+    margin: 20px 0;
+    justify-content: center;
+}
+
+.card {
+    background-color: #D9D9D9;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    padding: 16px 0 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    width: 250px;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+}
+
+.card h1 {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #111;
+    text-align: center;
+    padding: 0 8px;
+}
+
+.card img {
+    width: 220px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.card-info {
+    display: flex;
+    padding: 2px 8px;
+    justify-content: space-between;
+    width: 90%;
+    font-size: 0.88rem;
+    gap: 8px;
+}
+
+.card-info span:first-child {
+    font-weight: bold;
+    color: #444;
+    white-space: nowrap;
+}
+
+.card-info span:last-child {
+    color: #222;
+    text-align: right;
 }
 
 footer {
-    margin: 5px;
+    margin: 12px;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/*****RESPONSIVO — iPad Mini (≤768px)*****/
+@media (max-width: 768px) {
+    header {
+        padding: 20px 16px;
+        gap: 12px;
+    }
+
+    header h1 {
+        font-size: 32px;
+    }
+
+    .button-container button {
+        width: 110px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    main {
+        padding: 24px 16px;
+    }
+
+    #search-box {
+        width: 100%;
+    }
+
+    #input-wrapper {
+        flex: 1;
+        width: auto;
+    }
+
+    #container {
+        gap: 16px;
+    }
+
+    .card {
+        width: 210px;
+    }
+
+    .card img {
+        width: 185px;
+        height: 110px;
+    }
+}
+
+/*****RESPONSIVO — iPhone SE (≤375px)*****/
+@media (max-width: 375px) {
+    header {
+        padding: 16px 12px;
+        gap: 10px;
+    }
+
+    header h1 {
+        font-size: 22px;
+        letter-spacing: 0;
+    }
+
+    .button-container {
+        gap: 6px;
+    }
+
+    .button-container button {
+        width: 88px;
+        height: 36px;
+        font-size: 13px;
+        border-width: 3px;
+        border-radius: 8px;
+    }
+
+    main {
+        padding: 16px 10px;
+    }
+
+    #search-box {
+        width: 100%;
+    }
+
+    #input-wrapper {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+    }
+
+    #search-input {
+        font-size: 0.9rem;
+        padding: 8px 12px;
+    }
+
+    #search-btn {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+    }
+
+    #container {
+        gap: 12px;
+    }
+
+    /* No SE os cards ocupam a largura toda, um por coluna */
+    .card {
+        width: 100%;
+        max-width: 340px;
+    }
+
+    .card img {
+        width: 90%;
+        height: 120px;
+    }
+
+    .card-info {
+        font-size: 0.82rem;
+    }
 }
